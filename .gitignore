@@ -255,3 +255,26 @@ build/
 
 # Turbo (if you ever split into monorepo)
 .turbo
+
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Backend
+backend/venv/
+backend/__pycache__/
+backend/.python-version
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
