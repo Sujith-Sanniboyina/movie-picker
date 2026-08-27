@@ -1,0 +1,286 @@
+/**
+ * 
+ * This is where all the UI look is decided:
+ * - Color scheme (brand, surface, text, accent)
+ * - Layout format (grid, spacing, container)
+ * - Component styles (search bar, movie cards, skeletons)
+ * - Animation keyframes (shimmer loading effect)
+ * 
+ */
+
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap");
+
+/* OVERALL DESIGN */
+
+:root {
+  /* --- Background Colors --- */
+  --bg: #101014;           /* Main page background */
+  --surface: #1b1b22;      /* Card and component backgrounds */
+  --surface-border: #2a2a33; /* Subtle borders and dividers */
+
+  /* --- Text Colors --- */
+  --text: #f2ede1;         /* Primary text color */
+  --text-muted: #9a97a3;   /* Secondary text for metadata and placeholders */
+
+  /* --- Brand Colors --- */
+  --accent: #f2b138;       /* Primary brand color (golden yellow) */
+  --accent-dim: #7a5c22;   /* Muted accent for disabled states */
+
+  /* --- Spacing --- */
+  --radius: 10px;          /* Consistent border-radius for all components */
+}
+
+/* BASE RESET */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+/* LAYOUT */
+
+.app {
+  min-height: 100vh;
+}
+
+/* HEADER COMPONENT */
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 32px;
+  border-bottom: 1px solid var(--surface-border);
+}
+
+.brand {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 24px;
+  letter-spacing: 0.04em;
+}
+
+.brand-mark {
+  color: var(--accent);
+}
+
+.site-nav {
+  display: flex;
+  gap: 24px;
+}
+
+.nav-link {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.nav-link--active {
+  color: var(--text);
+}
+
+/* MAIN CONTENT */
+
+.main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+.page-title {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 40px;
+  letter-spacing: 0.02em;
+  margin: 0 0 4px;
+}
+
+.page-subtitle {
+  color: var(--text-muted);
+  margin: 0 0 28px;
+}
+
+/* SEARCH BAR */
+
+.search-bar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 40px;
+}
+
+.search-input {
+  flex: 1;
+  padding: 14px 18px;
+  border-radius: var(--radius);
+  border: 1px solid var(--surface-border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 15px;
+  outline: none;
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+/* Marquee-style glow effect on focus — the signature design element */
+.search-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(242, 177, 56, 0.18);
+}
+
+.search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.search-button {
+  padding: 14px 24px;
+  border-radius: var(--radius);
+  border: none;
+  background: var(--accent);
+  color: #1a1200;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.search-button:disabled {
+  background: var(--accent-dim);
+  cursor: default;
+}
+
+/* STATUS MESSAGE */
+
+.error-text {
+  color: #e06b6b;
+}
+
+.empty-text {
+  color: var(--text-muted);
+}
+
+/* RESULT GRID */
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+/* MOVIE CARD */
+
+.movie-card {
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.movie-poster-wrap {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  background: #0b0b0e;
+}
+
+.movie-poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.movie-poster--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.movie-details {
+  padding: 16px;
+}
+
+.movie-title {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.movie-year {
+  color: var(--text-muted);
+  font-weight: 400;
+  font-size: 15px;
+}
+
+.movie-meta {
+  margin: 0 0 6px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.movie-meta-label {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.movie-overview {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+/* SKELETON LOADING STATE */
+
+/**
+ * Skeleton loading animation for movie cards.
+ * 
+ * Uses a shimmer gradient effect to indicate content is loading.
+ * The animation runs continuously (1.3s cycle) while loading is true.
+ *
+ */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--surface-border) 25%,
+    #34343f 50%,
+    var(--surface-border) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.3s infinite;
+  border-radius: 4px;
+}
+
+.skeleton-poster {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  border-radius: 0;
+}
+
+.skeleton-line {
+  height: 12px;
+  margin-bottom: 10px;
+  width: 100%;
+}
+
+.skeleton-line--title {
+  height: 18px;
+  width: 70%;
+}
+
+.skeleton-line--short {
+  width: 50%;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
