@@ -18,3 +18,15 @@ export async function searchMovies(query) {
   }
   return response.json(); // { query, count, results }
 }
+ 
+export async function submitRating(tmdbId, rating) {
+  const response = await fetch(`${API_URL}/api/ratings`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ tmdb_id: tmdbId, rating }),
+  });
+  if (!response.ok) {
+    throw new Error(`Rating submission failed: ${response.status}`);
+  }
+  return response.json(); // { tmdb_id, site_rating_average, site_rating_count }
+}

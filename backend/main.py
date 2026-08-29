@@ -69,7 +69,7 @@ def _matches(movie, query_lower):
     It also ensures data consistency in field naming between the database and the API response.
 
 """
-def _to_response_shape(movie):
+def _to_response_shape(movie, rating_summary):
     return {
         "tmdb_id": movie["tmdb_id"],
         "title": movie["title"],
@@ -79,6 +79,9 @@ def _to_response_shape(movie):
         "cast": movie.get("cast") or [],
         "genres": movie.get("genres") or [],
         "release_date": movie.get("release_date"),
+        "tmdb_rating": movie.get("vote_average"),
+        "site_rating_average": rating_summary["average"],
+        "site_rating_count": rating_summary["count"],
     }
 
 
@@ -112,7 +115,7 @@ def root():
     Search for movies by title, director name, or cast member name.
     
     This endpoint is the primary search interface for the frontend.
-    It performs a search across multiple movie attributes and returns a list of matching movies
+    It performs a search across multiple movie attributes and returns a list of matching movies with ratings
     
 """
 @app.get("/api/search")
@@ -120,5 +123,29 @@ def search(q: str = Query(..., min_length=1)):
     query_lower = q.strip().lower()
     all_movies = database.get_all_movies(limit=1000)
     matches = [m for m in all_movies if _matches(m, query_lower)]
-    results = [_to_response_shape(m) for m in matches]
+
+    tmdb_ids = [m["tmdb_id"] for m in matches]
+    summaries = database.get_rating_summaries(tmdb_ids)
+
+    results = [_to_response_shape(m, summaries[m["tmdb_id"]]) for m in matches]
     return {"query": q, "count": len(results), "results": results}
+
+
+class RatingSubmission(BaseModel):
+    tmdb_id: int
+    rating: int = Field(ge=1, le=10)
+ 
+ 
+"""
+    Saves a rating (1-10) for a movie and returns the updated average
+    NEED TO ADD: only 1 entry per user feature will be added after user authentication
+"""
+@app.post("/api/ratings")
+def submit_rating(payload: RatingSubmission):
+    database.add_rating(payload.tmdb_id, payload.rating)
+    summary = database.get_rating_summary(payload.tmdb_id)
+    return {
+        "tmdb_id": payload.tmdb_id,
+        "site_rating_average": summary["average"],
+        "site_rating_count": summary["count"],
+    }

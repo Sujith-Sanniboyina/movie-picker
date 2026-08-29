@@ -284,3 +284,68 @@ body {
     background-position: -200% 0;
   }
 }
+
+/* RATING DISPLAY */
+
+.rating-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.rating-badge {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--surface-border);
+  color: var(--text);
+}
+
+.rating-badge--site {
+  background: rgba(242, 177, 56, 0.15);
+  color: var(--accent);
+}
+
+.rating-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.rating-input select {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--surface-border);
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 13px;
+}
+
+.rating-input button {
+  background: var(--accent);
+  color: #1a1200;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rating-input button:disabled {
+  background: var(--accent-dim);
+  cursor: default;
+}
+
+.rating-error {
+  color: #e06b6b;
+  font-size: 12px;
+}
+
+.rating-thanks {
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--accent);
+}
