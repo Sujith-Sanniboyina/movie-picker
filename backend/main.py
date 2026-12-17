@@ -3,12 +3,13 @@
     to interact with the movie database.
 """
 
-from fastapi import FastAPI, Query
+from fastapi import Depends, FastAPI, Query
 from fastapi.middleware.cors import CORSMiddleware
-import os
+from pydantic import BaseModel, Field
 import config
 import database
 import tmdb_client
+from auth import get_user_id
 
 # Initializes the FastAPI application
 app = FastAPI(title="Movie-Picker API")
@@ -22,10 +23,19 @@ app = FastAPI(title="Movie-Picker API")
 """
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=[config.FRONTEND_URL],
     allow_methods=["*"],
-    allow_headers=["*"],
+    allow_headers=["Authorization", "Content-Type"],
 )
+
+
+class RatingCreate(BaseModel):
+    tmdb_id: int = Field(gt=0)
+    rating: int = Field(ge=1, le=5)
+
+
+class WatchlistCreate(BaseModel):
+    tmdb_id: int = Field(gt=0)
 
 
 """
@@ -122,3 +132,37 @@ def search(q: str = Query(..., min_length=1)):
     matches = [m for m in all_movies if _matches(m, query_lower)]
     results = [_to_response_shape(m) for m in matches]
     return {"query": q, "count": len(results), "results": results}
+
+
+@app.get("/api/ratings")
+def get_ratings(user_id: str = Depends(get_user_id)):
+    return database.get_ratings(user_id)
+
+
+@app.put("/api/ratings")
+def upsert_rating(payload: RatingCreate, user_id: str = Depends(get_user_id)):
+    return database.upsert_rating(user_id, payload.tmdb_id, payload.rating)
+
+
+@app.delete("/api/ratings/{tmdb_id}")
+def delete_rating(tmdb_id: int, user_id: str = Depends(get_user_id)):
+    if tmdb_id < 1:
+        return {"deleted": False}
+    return {"deleted": bool(database.delete_rating(user_id, tmdb_id))}
+
+
+@app.get("/api/watchlist")
+def get_watchlist(user_id: str = Depends(get_user_id)):
+    return database.get_watchlist(user_id)
+
+
+@app.put("/api/watchlist")
+def upsert_watchlist(payload: WatchlistCreate, user_id: str = Depends(get_user_id)):
+    return database.upsert_watchlist(user_id, payload.tmdb_id)
+
+
+@app.delete("/api/watchlist/{tmdb_id}")
+def delete_watchlist(tmdb_id: int, user_id: str = Depends(get_user_id)):
+    if tmdb_id < 1:
+        return {"deleted": False}
+    return {"deleted": bool(database.delete_watchlist(user_id, tmdb_id))}
