@@ -14,6 +14,10 @@ TMDB_IMAGE_BASE_URL = "https://image.tmdb.org/t/p/w500"
 
 SUPABASE_URL = os.getenv("SUPABASE_URL")
 SUPABASE_SERVICE_KEY = os.getenv("SUPABASE_SERVICE_KEY")
+SUPABASE_PUBLISHABLE_KEY = os.getenv("SUPABASE_PUBLISHABLE_KEY") or os.getenv(
+    "SUPABASE_ANON_KEY"
+)
+FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:3000")
 
 
 def check_config():
@@ -22,6 +26,7 @@ def check_config():
         "TMDB_API_KEY": TMDB_API_KEY,
         "TMDB_READ_ACCESS_TOKEN": TMDB_READ_ACCESS_TOKEN,
         "SUPABASE_URL": SUPABASE_URL,
+        "SUPABASE_PUBLISHABLE_KEY": SUPABASE_PUBLISHABLE_KEY,
         "SUPABASE_SERVICE_KEY": SUPABASE_SERVICE_KEY,
     }
     missing = [name for name, value in required.items() if not value]

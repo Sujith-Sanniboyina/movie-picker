@@ -5,7 +5,13 @@
  * 
  */
 
-export default function Header() {
+import { supabase } from '../services/supabase'
+
+export default function Header({ session, onOpenAuth }) {
+  async function signOut() {
+    await supabase.auth.signOut()
+  }
+
   return (
     <header className="site-header">
       {/* Brand / Logo */}
@@ -19,6 +25,19 @@ export default function Header() {
         <a href="#" className="nav-link">About Us</a>
         <a href="#" className="nav-link">FAQ</a>
       </nav>
+      <div className="auth-header-actions">
+        {session ? (
+          <>
+            <span className="auth-header-email">{session.user.email}</span>
+            <button className="header-auth-button" type="button" onClick={signOut}>Sign out</button>
+          </>
+        ) : (
+          <>
+            <button className="header-auth-button" type="button" onClick={() => onOpenAuth('sign-in')}>Sign in</button>
+            <button className="header-auth-button" type="button" onClick={() => onOpenAuth('sign-up')}>Sign up</button>
+          </>
+        )}
+      </div>
     </header>
   );
 }

@@ -74,6 +74,32 @@ body {
   gap: 24px;
 }
 
+.auth-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 18px;
+}
+
+.header-auth-button {
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #1a1200;
+  font-weight: 700;
+  padding: 9px 14px;
+  cursor: pointer;
+}
+
+.auth-header-email {
+  max-width: 180px;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .nav-link {
   color: var(--text-muted);
   text-decoration: none;
@@ -232,6 +258,206 @@ body {
   font-size: 13px;
   line-height: 1.5;
   color: var(--text-muted);
+}
+
+.movie-rating {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--surface-border);
+}
+
+.movie-rating-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.movie-rating-stars {
+  display: flex;
+  gap: 2px;
+}
+
+.rating-star {
+  border: none;
+  background: transparent;
+  color: #66616f;
+  font-size: 24px;
+  line-height: 1;
+  padding: 2px;
+  cursor: pointer;
+  transition: color 0.12s ease, transform 0.12s ease;
+}
+
+.rating-star:hover,
+.rating-star--active {
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.rating-star:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.rating-error {
+  margin: 8px 0 0;
+  color: #e06b6b;
+  font-size: 12px;
+}
+
+/* AUTH MODAL */
+
+.auth-modal-backdrop {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(5, 5, 8, 0.78);
+  backdrop-filter: blur(7px);
+}
+
+.auth-modal {
+  position: relative;
+  width: min(420px, 100%);
+  overflow: hidden;
+  border: 1px solid #4b402b;
+  border-radius: 16px;
+  background:
+    linear-gradient(145deg, rgba(242, 177, 56, 0.07), transparent 38%),
+    var(--surface);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+  padding: 32px;
+}
+
+.auth-modal-close {
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--surface-border);
+  border-radius: 50%;
+  background: #141419;
+  color: var(--text-muted);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.auth-modal h2 {
+  margin: 0;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 34px;
+  letter-spacing: 0.02em;
+}
+
+.auth-subtitle {
+  min-height: 42px;
+  margin: 6px 0 18px;
+  color: var(--text-muted);
+  line-height: 1.45;
+  font-size: 14px;
+}
+
+.auth-field {
+  display: block;
+  margin-bottom: 14px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.auth-field input {
+  width: 100%;
+  margin-top: 7px;
+  padding: 13px 14px;
+  border: 1px solid var(--surface-border);
+  border-radius: 8px;
+  background: #111116;
+  color: var(--text);
+  font-size: 15px;
+  outline: none;
+}
+
+.auth-field input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(242, 177, 56, 0.15);
+}
+
+.auth-field--error {
+  color: #ff7777;
+}
+
+.auth-field--error input,
+.auth-field input[aria-invalid="true"] {
+  border-color: #e65353;
+  box-shadow: 0 0 0 3px rgba(230, 83, 83, 0.14);
+}
+
+.auth-primary {
+  width: 100%;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #1a1200;
+  padding: 13px 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.auth-primary:disabled {
+  background: var(--accent-dim);
+  cursor: wait;
+}
+
+.auth-back {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  margin-top: 10px;
+  padding: 8px;
+  cursor: pointer;
+}
+
+.auth-message {
+  margin: 14px 0 0;
+  border: 1px solid #e65353;
+  border-left: 3px solid #e65353;
+  border-radius: 6px;
+  background: rgba(230, 83, 83, 0.1);
+  color: var(--text);
+  padding: 10px 12px;
+  font-size: 13px;
+}
+
+.auth-message--success {
+  border-color: #69b981;
+  border-left-color: #69b981;
+  background: rgba(105, 185, 129, 0.1);
+}
+
+.auth-switch {
+  margin: 18px 0 0;
+  color: var(--text-muted);
+  text-align: center;
+  font-size: 13px;
+}
+
+.auth-switch button {
+  border: none;
+  background: transparent;
+  color: var(--accent);
+  padding: 0;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 /* SKELETON LOADING STATE */

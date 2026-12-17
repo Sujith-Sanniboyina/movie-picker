@@ -64,3 +64,75 @@ def get_by_genre(genre, limit=20):
         .execute()
     )
     return result.data
+
+
+def get_ratings(user_id):
+    result = (
+        get_client()
+        .table("ratings")
+        .select("tmdb_id,rating,created_at")
+        .eq("user_id", user_id)
+        .execute()
+    )
+    return result.data
+
+
+def upsert_rating(user_id, tmdb_id, rating):
+    result = (
+        get_client()
+        .table("ratings")
+        .upsert(
+            {"user_id": user_id, "tmdb_id": tmdb_id, "rating": rating},
+            on_conflict="user_id,tmdb_id",
+        )
+        .execute()
+    )
+    return result.data
+
+
+def delete_rating(user_id, tmdb_id):
+    result = (
+        get_client()
+        .table("ratings")
+        .delete()
+        .eq("user_id", user_id)
+        .eq("tmdb_id", tmdb_id)
+        .execute()
+    )
+    return result.data
+
+
+def get_watchlist(user_id):
+    result = (
+        get_client()
+        .table("watchlist")
+        .select("tmdb_id,created_at")
+        .eq("user_id", user_id)
+        .execute()
+    )
+    return result.data
+
+
+def upsert_watchlist(user_id, tmdb_id):
+    result = (
+        get_client()
+        .table("watchlist")
+        .upsert(
+            {"user_id": user_id, "tmdb_id": tmdb_id},
+            on_conflict="user_id,tmdb_id",
+        )
+        .execute()
+    )
+    return result.data
+
+
+def delete_watchlist(user_id, tmdb_id):
+    result = (
+        get_client()
+        .table("watchlist")
+        .delete()
+        .eq("user_id", user_id)
+        .eq("tmdb_id", tmdb_id)
+        .execute()
+    )
+    return result.data

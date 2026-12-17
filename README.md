@@ -48,7 +48,7 @@ Existing solutions are broken:
 ```env
 # Supabase
 SUPABASE_URL=your_supabase_project_url
-SUPABASE_ANON_KEY=your_supabase_anon_key
+SUPABASE_PUBLISHABLE_KEY=your_supabase_publishable_key
 SUPABASE_SERVICE_KEY=your_supabase_service_key
 
 # APIs
@@ -56,7 +56,7 @@ TMDB_API_KEY=your_tmdb_api_key
 JUSTWATCH_API_KEY=your_justwatch_api_key
 
 # CORS
-FRONTEND_URL=http://localhost:5173
+FRONTEND_URL=http://localhost:3000
 ```
 
 #### Frontend (`.env`)
