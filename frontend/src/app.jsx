@@ -12,6 +12,8 @@ import Header from "./components/Header";
 import SearchBar from "./components/SearchBar";
 import MovieCard from "./components/MovieCard";
 import SkeletonCard from "./components/SkeletonCard";
+import Auth from "./components/Auth";
+import { useSession } from "./hooks/useSession";
 import { searchMovies } from "./services/api";
 import "./App.css";
 
@@ -41,6 +43,14 @@ export default function App() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [hasSearched, setHasSearched] = useState(false);
+  const session = useSession();
+  const [authOpen, setAuthOpen] = useState(false);
+  const [authMode, setAuthMode] = useState("sign-in");
+
+  function openAuth(mode = "sign-in") {
+    setAuthMode(mode);
+    setAuthOpen(true);
+  }
 
   async function handleSearch(query) {
     setLoading(true);
@@ -59,7 +69,8 @@ export default function App() {
 
   return (
     <div className="app">
-      <Header />
+      <Header session={session} onOpenAuth={openAuth} />
+      <Auth open={authOpen} initialMode={authMode} onClose={() => setAuthOpen(false)} />
 
       <main className="main">
         {/* Page Title and Subtitle */}
@@ -90,7 +101,13 @@ export default function App() {
         {!loading && movies.length > 0 && (
           <div className="results-grid">
             {movies.map((movie) => (
-              <MovieCard key={movie.tmdb_id} movie={movie} />
+              <MovieCard
+                key={movie.tmdb_id}
+                movie={movie}
+                session={session}
+                onRequireAuth={() => openAuth("sign-in")}
+                accessToken={session?.access_token}
+              />
             ))}
           </div>
         )}
